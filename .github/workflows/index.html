@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153f72"><title>Vivekananda Junior College</title>
+<style>
+:root{--blue:#24216d;--gold:#f1a51c;--orange:#e87518;--ink:#202b3a;--muted:#687587;--bg:#f3f5fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,'Noto Sans Devanagari',sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#211d69,#174d83);color:#fff;padding:15px 16px 22px;border-radius:0 0 23px 23px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:60px;height:60px;object-fit:contain;background:#fff;border-radius:50%;padding:2px}
+.brandtext{flex:1}.brandtext h1{font-size:16px;line-height:1.25;margin:0}.brandtext p{font-size:11px;margin:4px 0 0;color:#e5e9ff}
+.lang{background:#fff;color:#24216d;border:0;border-radius:20px;padding:8px 10px;font-weight:bold}
+.hero{margin-top:17px;position:relative;height:180px;border-radius:15px;overflow:hidden;background:#ddd}.hero img{width:100%;height:100%;object-fit:cover}.shade{position:absolute;inset:0;background:linear-gradient(90deg,#0009,#0001)}.herotxt{position:absolute;left:15px;bottom:15px;color:#fff;text-shadow:0 1px 4px #000}.herotxt h2{font-size:21px;margin:0 0 5px}.herotxt p{font-size:12px;margin:0}
+main{max-width:780px;margin:auto;padding:15px}.notice{background:#fff4d9;border-left:4px solid var(--gold);border-radius:10px;padding:12px;font-size:12px;margin-bottom:17px}
+h2.section{font-size:17px;margin:18px 0 11px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:white;border:1px solid #e4e8f0;border-radius:14px;padding:14px;text-align:left;min-height:105px;box-shadow:0 3px 9px #1e2d4a0b;color:var(--ink)}
+.tile .ico{font-size:24px;display:block;margin-bottom:8px}.tile b{font-size:13px}.tile small{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.35}
+.card{background:#fff;border:1px solid #e4e8f0;border-radius:14px;padding:14px;margin:11px 0}.card h3{font-size:16px;margin:0 0 8px}.card p,.card li{font-size:13px;line-height:1.55;color:#536173}
+.photo{width:100%;border-radius:11px;max-height:210px;object-fit:cover}.staffphoto{width:100%;border-radius:11px;object-fit:cover}
+button{cursor:pointer}.back,.action{border:0;border-radius:9px;padding:10px 13px;font-weight:bold}.back{background:#e8edf7;color:#24216d;margin:5px 0 10px}.action{background:#24216d;color:#fff}
+nav{position:sticky;bottom:0;display:flex;justify-content:space-around;background:#fff;border-top:1px solid #e0e5ed;padding:9px 3px;max-width:780px;margin:auto}
+nav button{border:0;background:none;color:#24216d;font-size:11px;font-weight:bold}
+footer{text-align:center;color:#7a8491;font-size:10px;padding:18px}.hidden{display:none}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}.hero{height:230px}}
+</style></head><body>
+<header>
+<div class="brand"><img class="logo" src="images/ashram_logo.jpg"><div class="brandtext"><h1>VIVEKANANDA JUNIOR COLLEGE</h1><p>Vivekananda Ashram · Hiwara Ashram, Mehkar, Buldhana</p></div><button class="lang" id="langBtn" onclick="toggleLang()">मराठी</button></div>
+<div class="hero"><img src="images/college_building.jpg"><div class="shade"></div><div class="herotxt"><h2 id="welcome">Welcome to Our College</h2><p id="tagline">Knowledge · Discipline · Excellence</p></div></div>
+</header>
+<main>
+<div id="home">
+<div class="notice" id="notice">📢 Official college notices and announcements will appear here.</div>
+<h2 class="section" id="explore">Explore College</h2><div class="grid" id="tiles"></div>
+<div class="card"><h3 id="streamsTitle">Courses offered / उपलब्ध शाखा</h3><p id="streamsText">Science and Arts streams are offered. Subject combinations and admission details will be added after verification.</p></div>
+<div class="card"><h3 id="peopleTitle">Our Institution / आपली संस्था</h3><img class="photo" src="images/ashram_founders.jpg"><p id="peopleText">Inspired by the ideals of Swami Vivekananda and the educational mission of Vivekananda Ashram.</p></div>
+<div class="card"><h3 id="staffTitle">Our College Staff / महाविद्यालयीन कर्मचारी</h3><img class="staffphoto" src="images/college_staff_group.jpg"><p id="staffText">College staff group photograph. Individual profiles will be added after names and details are verified.</p></div>
+</div>
+<div id="detail" class="hidden"><button class="back" onclick="goHome()" id="back">← Back to Home</button><div id="detailContent"></div></div>
+<div id="admin" class="hidden"><button class="back" onclick="goHome()" id="back2">← Back to Home</button><div class="card"><h3 id="adminTitle">Administration</h3><p id="adminText">For the Principal and authorized staff. Secure login and online content management will be connected in a later release. This screen does not authenticate users.</p><p><b id="adminNote">Please contact the college office for official updates.</b></p></div></div>
+</main>
+<nav><button onclick="goHome()">⌂<br><span id="navHome">Home</span></button><button onclick="openSection('faculty')">♙<br><span id="navFaculty">Faculty</span></button><button onclick="openSection('courses')">▤<br><span id="navCourses">Courses</span></button><button onclick="showAdmin()">⚙<br><span id="navAdmin">Admin</span></button></nav>
+<footer>Vivekananda Junior College · Vivekananda Ashram · Hiwara Ashram<br>Version 1.1 · Bilingual information prototype</footer>
+<script>
+let mr=false;
+const sec=[
+['faculty','👩‍🏫','Faculty Profiles','Teacher names, photos, qualifications and subjects.','प्राध्यापक परिचय','शिक्षकांची नावे, छायाचित्रे, पात्रता व विषय.'],
+['courses','📚','Courses Offered','Science and Arts streams. Subject combinations to be confirmed.','उपलब्ध अभ्यासक्रम','विज्ञान व कला शाखा. विषयसमूहांची माहिती निश्चित करून भरावी.'],
+['schedule','🗓️','College Schedule','Daily timetable, practical batches and academic calendar.','महाविद्यालयीन वेळापत्रक','दैनंदिन वेळापत्रक, प्रात्यक्षिकांच्या तुकड्या व शैक्षणिक दिनदर्शिका.'],
+['exams','📝','Examinations','Unit tests, terminal, annual, practical and HSC examinations.','परीक्षा','घटक चाचण्या, सत्र, वार्षिक, प्रात्यक्षिक व बारावी परीक्षा.'],
+['success','🏆','Success Stories','Verified student achievements, awards and results.','यशोगाथा','विद्यार्थ्यांचे प्रमाणित यश, पुरस्कार व निकाल.'],
+['about','🏫','About College','History, vision, mission, campus and facilities.','महाविद्यालयाची माहिती','इतिहास, ध्येय, उद्दिष्टे, परिसर व सुविधा.'],
+['notices','📢','News & Notices','Admissions, circulars and college announcements.','बातम्या व सूचना','प्रवेश, परिपत्रके व महाविद्यालयीन घोषणा.'],
+['gallery','🖼️','Photo Gallery','College campus, staff and institutional activities.','छायाचित्र दालन','महाविद्यालय परिसर, कर्मचारी व संस्थेचे उपक्रम.'],
+['contact','☎️','Contact Us','Official address, phone and email after verification.','संपर्क','पडताळणीनंतर अधिकृत पत्ता, दूरध्वनी व ई-मेल.']
+];
+const copy={
+en:{welcome:'Welcome to Our College',tag:'Knowledge · Discipline · Excellence',notice:'📢 Official college notices and announcements will appear here.',explore:'Explore College',streamsTitle:'Courses offered',streamsText:'Science and Arts streams are offered. Subject combinations and admission details will be added after verification.',peopleTitle:'Our Institution',peopleText:'Inspired by the ideals of Swami Vivekananda and the educational mission of Vivekananda Ashram.',staffTitle:'Our College Staff',staffText:'College staff group photograph. Individual profiles will be added after names and details are verified.',back:'← Back to Home',nav:['Home','Faculty','Courses','Admin'],adminTitle:'Administration',adminText:'For the Principal and authorized staff. Secure login and online content management will be connected in a later release. This screen does not authenticate users.',adminNote:'Please contact the college office for official updates.'},
+mr:{welcome:'आमच्या महाविद्यालयात आपले स्वागत आहे',tag:'ज्ञान · शिस्त · उत्कृष्टता',notice:'📢 महाविद्यालयाच्या अधिकृत सूचना व घोषणा येथे प्रकाशित केल्या जातील.',explore:'महाविद्यालयाची माहिती',streamsTitle:'उपलब्ध शाखा',streamsText:'महाविद्यालयात विज्ञान व कला शाखा उपलब्ध आहेत. विषयसमूह व प्रवेशाची माहिती पडताळणीनंतर जोडली जाईल.',peopleTitle:'आपली संस्था',peopleText:'स्वामी विवेकानंद यांच्या विचारांनी आणि विवेकानंद आश्रमाच्या शैक्षणिक कार्याने प्रेरित.',staffTitle:'महाविद्यालयीन कर्मचारी',staffText:'महाविद्यालयीन कर्मचारी समूह छायाचित्र. वैयक्तिक परिचय नावे व तपशील पडताळल्यानंतर जोडले जातील.',back:'← मुख्य पृष्ठावर परत जा',nav:['मुख्य','प्राध्यापक','अभ्यासक्रम','प्रशासन'],adminTitle:'प्रशासन',adminText:'प्राचार्य व अधिकृत कर्मचाऱ्यांसाठी. सुरक्षित लॉगिन व ऑनलाइन माहिती व्यवस्थापन पुढील आवृत्तीत जोडले जाईल. या स्क्रीनवर सध्या लॉगिन सुविधा नाही.',adminNote:'अधिकृत माहितीसाठी कृपया महाविद्यालय कार्यालयाशी संपर्क साधा.'}
+};
+function render(){let d=copy[mr?'mr':'en'];for(let [id,val] of Object.entries({welcome:d.welcome,tagline:d.tag,notice:d.notice,explore:d.explore,streamsTitle:d.streamsTitle,streamsText:d.streamsText,peopleTitle:d.peopleTitle,peopleText:d.peopleText,staffTitle:d.staffTitle,staffText:d.staffText,back:d.back,back2:d.back,adminTitle:d.adminTitle,adminText:d.adminText,adminNote:d.adminNote}))document.getElementById(id).textContent=val;
+['navHome','navFaculty','navCourses','navAdmin'].forEach((id,i)=>document.getElementById(id).textContent=d.nav[i]);document.getElementById('langBtn').textContent=mr?'English':'मराठी';
+document.getElementById('tiles').innerHTML=sec.map(s=>`<button class="tile" onclick="openSection('${s[0]}')"><span class="ico">${s[1]}</span><b>${s[mr?4:2]}</b><small>${s[mr?5:3]}</small></button>`).join('');}
+const extra={
+faculty:['Faculty Profiles / प्राध्यापक परिचय','Individual teacher profiles will be published with verified name, designation, subject, qualifications, experience and an approved photograph.','प्रत्येक प्राध्यापकाचे प्रमाणित नाव, पद, विषय, शैक्षणिक पात्रता, अनुभव व मान्यताप्राप्त छायाचित्र प्रकाशित केले जाईल.'],
+courses:['Courses Offered / उपलब्ध अभ्यासक्रम','Confirmed streams: Science and Arts. Exact subject combinations, medium, eligibility and admission process must be confirmed by the college.','निश्चित शाखा: विज्ञान व कला. विषयसमूह, माध्यम, पात्रता व प्रवेश प्रक्रिया महाविद्यालयाकडून निश्चित करून भरावी.'],
+schedule:['College Schedule / महाविद्यालयीन वेळापत्रक','Daily lecture timetable, practical batches, college working hours and academic calendar will be published here after approval.','मंजुरीनंतर दैनंदिन तासिका, प्रात्यक्षिकांच्या तुकड्या, कामकाजाची वेळ व शैक्षणिक दिनदर्शिका येथे प्रकाशित केली जाईल.'],
+exams:['Examinations / परीक्षा','Exam notices, schedules, instructions and authorized results will be listed here. Dates and results will only be published after official confirmation.','परीक्षा सूचना, वेळापत्रक, मार्गदर्शक सूचना व अधिकृत निकाल येथे दिले जातील. तारखा व निकाल अधिकृत खात्रीनंतरच प्रकाशित केले जातील.'],
+success:['Success Stories / यशोगाथा','Verified student achievements, HSC results, competitive examination successes, sports and cultural awards can be featured here.','विद्यार्थ्यांचे प्रमाणित यश, बारावीचे निकाल, स्पर्धा परीक्षा, क्रीडा व सांस्कृतिक पुरस्कार येथे प्रसिद्ध करता येतील.'],
+about:['About College / महाविद्यालयाची माहिती','The college history, management, vision, mission, infrastructure, laboratories, library and student support facilities will be added from approved institutional records.','महाविद्यालयाचा इतिहास, व्यवस्थापन, ध्येय, उद्दिष्टे, पायाभूत सुविधा, प्रयोगशाळा, ग्रंथालय व विद्यार्थी सुविधा अधिकृत नोंदींवरून जोडल्या जातील.'],
+notices:['News & Notices / बातम्या व सूचना','Admission announcements, circulars, event information and other official notices will be shown here.','प्रवेश घोषणा, परिपत्रके, कार्यक्रमांची माहिती व इतर अधिकृत सूचना येथे दाखवल्या जातील.'],
+gallery:['Photo Gallery / छायाचित्र दालन','The college building, Ashram logo, Ashram image and staff group photograph supplied for this app are part of the first gallery collection.','या ॲपसाठी दिलेले महाविद्यालयाचे छायाचित्र, आश्रमाचा लोगो, आश्रमाचे छायाचित्र व कर्मचारी समूह छायाचित्र पहिल्या छायाचित्र संग्रहात समाविष्ट आहेत.'],
+contact:['Contact Us / संपर्क','The official postal address, office telephone, email and map link will be added after the college verifies the details.','महाविद्यालयाकडून तपशील पडताळल्यानंतर अधिकृत पत्ता, कार्यालयीन दूरध्वनी, ई-मेल व नकाशा दुवा जोडला जाईल.']
+};
+function openSection(k){document.getElementById('home').classList.add('hidden');document.getElementById('admin').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');let c=extra[k];document.getElementById('detailContent').innerHTML=`<div class="card"><h2>${c[0].split(' / ')[mr?1:0]}</h2><p>${c[mr?2:1]}</p><p style="font-size:11px;color:#9a6c17">${mr?'टीप: ही माहिती महाविद्यालयाकडून प्रमाणित करून भरायची आहे.':'Note: Official details are to be verified and entered by the college.'}</p></div>`;}
+function goHome(){document.getElementById('home').classList.remove('hidden');document.getElementById('detail').classList.add('hidden');document.getElementById('admin').classList.add('hidden')}
+function showAdmin(){document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.add('hidden');document.getElementById('admin').classList.remove('hidden')}
+function toggleLang(){mr=!mr;render()}
+render();
+</script></body></html>
